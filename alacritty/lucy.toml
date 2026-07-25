@@ -1,0 +1,30 @@
+# inspired by https://github.com/jul-sh/lucy-vscode-theme
+
+[colors.primary]
+background = '#0e0f15'
+foreground = '#dfdfdf'
+
+[colors.cursor]
+text = '#0e0f15'
+cursor = '#dfdfdf'
+
+[colors.normal]
+black   = '#14161e'
+red     = '#fb7da7'
+green   = '#76c5a4'
+yellow  = '#e3cf65'
+blue    = '#51c7da'
+magenta = '#af98e6'
+cyan    = '#51c7da'
+white   = '#c3b5d3'
+
+[colors.bright]
+black   = '#292c38'
+red     = '#fb7da7'
+green   = '#76c5a4'
+yellow  = '#fdad5d'
+blue    = '#51c7da'
+magenta = '#af98e6'
+cyan    = '#51c7da'
+white   = '#dfdfdf'
+

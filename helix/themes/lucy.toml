@@ -1,0 +1,224 @@
+# Lucy — Helix theme
+# Ported from https://github.com/jul-sh/lucy-vscode-theme
+# Note: Helix does not support alpha/transparency; translucent colours are
+# approximated with their nearest opaque equivalents.
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+
+"ui.background"            = { bg = "background2" }
+"ui.background.separator"  = { fg = "dim1", bg = "background2" }
+
+"ui.gutter"                = { bg = "background2" }
+"ui.gutter.selected"       = { bg = "background3" }
+
+"ui.linenr"                = { fg = "dim2", bg = "background2" }
+"ui.linenr.selected"       = { fg = "dim4", bg = "background3" }
+
+"ui.text"                  = { fg = "pure1" }
+"ui.text.focus"            = { fg = "pure1", bg = "selection", modifiers = ["bold"] }
+"ui.text.inactive"         = { fg = "dim3" }
+"ui.text.info"             = { fg = "accent1" }
+"ui.text.directory"        = { fg = "accent1" }
+
+"ui.cursor"                = { fg = "background1", bg = "pure1" }
+"ui.cursor.normal"         = { fg = "background1", bg = "pure1" }
+"ui.cursor.insert"         = { fg = "background1", bg = "call" }
+"ui.cursor.select"         = { fg = "background1", bg = "base1" }
+"ui.cursor.match"          = { fg = "background1", bg = "base2", modifiers = ["bold"] }
+"ui.cursor.primary"        = { fg = "background1", bg = "pure1" }
+"ui.cursor.primary.normal" = { fg = "background1", bg = "pure1" }
+"ui.cursor.primary.insert" = { fg = "background1", bg = "call" }
+"ui.cursor.primary.select" = { fg = "background1", bg = "base1" }
+
+"ui.selection"             = { bg = "selection" }
+"ui.selection.primary"     = { bg = "dim1" }
+
+"ui.cursorline.primary"    = { bg = "background3" }
+"ui.cursorline.secondary"  = { bg = "background3Half" }
+"ui.cursorcolumn.primary"  = { bg = "background3" }
+
+"ui.statusline"            = { fg = "pure2", bg = "background4" }
+"ui.statusline.inactive"   = { fg = "dim2", bg = "background3" }
+"ui.statusline.normal"     = { fg = "background1", bg = "call",    modifiers = ["bold"] }
+"ui.statusline.insert"     = { fg = "background1", bg = "accent1", modifiers = ["bold"] }
+"ui.statusline.select"     = { fg = "background1", bg = "base1",   modifiers = ["bold"] }
+"ui.statusline.separator"  = { fg = "dim1" }
+
+"ui.bufferline"            = { fg = "dim3", bg = "background3" }
+"ui.bufferline.active"     = { fg = "pure1", bg = "background4", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "background2" }
+
+"ui.popup"                 = { fg = "pure1", bg = "background4" }
+"ui.popup.info"            = { fg = "pure1", bg = "background4" }
+
+"ui.window"                = { fg = "dim1" }
+"ui.help"                  = { fg = "pure1", bg = "background4" }
+
+"ui.menu"                  = { fg = "pure1", bg = "background4" }
+"ui.menu.selected"         = { fg = "pure1", bg = "selection", modifiers = ["bold"] }
+"ui.menu.scroll"           = { fg = "dim2", bg = "background3" }
+
+"ui.picker.header"             = { bg = "background3" }
+"ui.picker.header.column"      = { fg = "dim3", bg = "background3" }
+"ui.picker.header.column.active" = { fg = "accent1", bg = "background3", modifiers = ["bold"] }
+
+"ui.highlight"             = { bg = "selection" }
+
+"ui.virtual.ruler"         = { bg = "background3" }
+"ui.virtual.whitespace"    = { fg = "dim1" }
+"ui.virtual.indent-guide"  = { fg = "dim1" }
+"ui.virtual.inlay-hint"    = { fg = "dim2", modifiers = ["italic"] }
+"ui.virtual.wrap"          = { fg = "dim1" }
+"ui.virtual.jump-label"    = { fg = "base1", modifiers = ["bold"] }
+
+"ui.debug.breakpoint"      = { fg = "base1" }
+"ui.debug.active"          = { fg = "accent2" }
+
+# ── Diagnostics ───────────────────────────────────────────────────────────────
+
+"warning"                  = { fg = "accent2" }
+"error"                    = { fg = "base1" }
+"info"                     = { fg = "accent1" }
+"hint"                     = { fg = "call" }
+
+"diagnostic"               = { underline = { style = "curl" } }
+"diagnostic.warning"       = { underline = { color = "accent2", style = "curl" } }
+"diagnostic.error"         = { underline = { color = "base1",   style = "curl" } }
+"diagnostic.info"          = { underline = { color = "accent1", style = "curl" } }
+"diagnostic.hint"          = { underline = { color = "call",    style = "curl" } }
+"diagnostic.unnecessary"   = { modifiers = ["dim"] }
+"diagnostic.deprecated"    = { modifiers = ["crossed_out"] }
+
+# ── Diff ──────────────────────────────────────────────────────────────────────
+
+"diff.plus"          = { fg = "call" }
+"diff.plus.gutter"   = { fg = "call" }
+"diff.minus"         = { fg = "base1" }
+"diff.minus.gutter"  = { fg = "base1" }
+"diff.delta"         = { fg = "accent2" }
+"diff.delta.moved"   = { fg = "const" }
+"diff.delta.conflict"= { fg = "base1", modifiers = ["bold"] }
+"diff.delta.gutter"  = { fg = "accent2" }
+
+# ── Syntax ────────────────────────────────────────────────────────────────────
+
+"attribute"          = { fg = "accent2" }
+
+"type"               = { fg = "accent1" }
+"type.builtin"       = { fg = "accent1", modifiers = ["bold"] }
+"type.parameter"     = { fg = "accent1", modifiers = ["italic"] }
+"type.enum.variant"  = { fg = "const" }
+
+"constructor"        = { fg = "call" }
+
+"constant"           = { fg = "const" }
+"constant.builtin"   = { fg = "const", modifiers = ["bold"] }
+"constant.character" = { fg = "base2" }
+"constant.numeric"   = { fg = "base2" }
+
+"string"             = { fg = "base2" }
+"string.regexp"      = { fg = "accent2" }
+"string.special"     = { fg = "accent2" }
+"string.special.url" = { fg = "accent1", modifiers = ["underlined"] }
+
+"comment"            = { fg = "dim2", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "dim3", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "dim3", modifiers = ["italic"] }
+
+"variable"           = { fg = "pure1" }
+"variable.builtin"   = { fg = "base1" }
+"variable.parameter" = { fg = "pure1", modifiers = ["italic"] }
+"variable.other.member" = { fg = "accent1" }
+
+"label"              = { fg = "accent2" }
+
+"punctuation"        = { fg = "dim4" }
+"punctuation.delimiter" = { fg = "dim4" }
+"punctuation.bracket"   = { fg = "dim4" }
+"punctuation.special"   = { fg = "base1" }
+
+"keyword"            = { fg = "base1" }
+"keyword.control"    = { fg = "base1" }
+"keyword.control.conditional" = { fg = "base1" }
+"keyword.control.repeat"      = { fg = "base1" }
+"keyword.control.import"      = { fg = "const" }
+"keyword.control.return"      = { fg = "base1", modifiers = ["italic"] }
+"keyword.control.exception"   = { fg = "base1" }
+"keyword.operator"            = { fg = "base1" }
+"keyword.directive"           = { fg = "const" }
+"keyword.function"            = { fg = "base1", modifiers = ["italic"] }
+"keyword.storage"             = { fg = "const" }
+"keyword.storage.type"        = { fg = "const" }
+"keyword.storage.modifier"    = { fg = "const", modifiers = ["italic"] }
+
+"operator"           = { fg = "dim4" }
+
+"function"           = { fg = "call" }
+"function.builtin"   = { fg = "call", modifiers = ["bold"] }
+"function.method"    = { fg = "call" }
+"function.macro"     = { fg = "accent2" }
+
+"tag"                = { fg = "base1" }
+"tag.builtin"        = { fg = "base1", modifiers = ["bold"] }
+
+"namespace"          = { fg = "const", modifiers = ["italic"] }
+
+"special"            = { fg = "accent2" }
+
+# ── Markup ────────────────────────────────────────────────────────────────────
+
+"markup.heading"            = { fg = "base1",  modifiers = ["bold"] }
+"markup.heading.marker"     = { fg = "dim2" }
+"markup.heading.1"          = { fg = "base1",  modifiers = ["bold"] }
+"markup.heading.2"          = { fg = "accent2",modifiers = ["bold"] }
+"markup.heading.3"          = { fg = "call",   modifiers = ["bold"] }
+"markup.heading.4"          = { fg = "const",  modifiers = ["bold"] }
+"markup.heading.5"          = { fg = "accent1",modifiers = ["bold"] }
+"markup.heading.6"          = { fg = "base2",  modifiers = ["bold"] }
+"markup.list"               = { fg = "dim4" }
+"markup.list.unnumbered"    = { fg = "dim4" }
+"markup.list.numbered"      = { fg = "dim4" }
+"markup.list.checked"       = { fg = "call" }
+"markup.list.unchecked"     = { fg = "dim2" }
+"markup.bold"               = { modifiers = ["bold"] }
+"markup.italic"             = { modifiers = ["italic"] }
+"markup.strikethrough"      = { modifiers = ["crossed_out"] }
+"markup.link"               = { fg = "accent1" }
+"markup.link.url"           = { fg = "accent1", modifiers = ["underlined"] }
+"markup.link.label"         = { fg = "const" }
+"markup.link.text"          = { fg = "pure1" }
+"markup.quote"              = { fg = "dim3", modifiers = ["italic"] }
+"markup.raw"                = { fg = "base2" }
+"markup.raw.inline"         = { fg = "base2" }
+"markup.raw.block"          = { fg = "base2", bg = "background3" }
+
+"markup.normal.completion"  = { fg = "pure1" }
+"markup.normal.hover"       = { fg = "pure1" }
+"markup.heading.completion" = { fg = "base1", modifiers = ["bold"] }
+"markup.heading.hover"      = { fg = "base1", modifiers = ["bold"] }
+"markup.raw.inline.completion" = { fg = "base2" }
+"markup.raw.inline.hover"      = { fg = "base2" }
+
+"tabstop"            = { fg = "accent2", modifiers = ["bold"] }
+
+# ── Palette ───────────────────────────────────────────────────────────────────
+
+[palette]
+background1    = "#0e0f15"
+background2    = "#14161e"
+background3    = "#1a1d27"
+background3Half = "#1f222d"
+background4    = "#292c38"
+selection      = "#413b4f"
+dim1           = "#494c59"
+dim2           = "#5e6173"
+dim3           = "#88898f"
+dim4           = "#c3b5d3"
+pure1          = "#dfdfdf"
+pure2          = "#d7d7d7"
+const          = "#af98e6"
+accent1        = "#51c7da"
+accent2        = "#fdad5d"
+call           = "#76c5a4"
+base1          = "#fb7da7"
+base2          = "#e3cf65"

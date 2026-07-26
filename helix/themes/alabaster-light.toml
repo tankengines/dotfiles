@@ -159,7 +159,7 @@ diagnostic = { underline = { style = "curl" } }
 
 [palette]
 # Core colors (Alabaster-inspired)
-fg = "#000000"           # Main text (Alabaster uses pure black)
+fg = "#434343"           # Main text (Alabaster uses pure black)
 bg = "#F7F7F7"           # Background (Alabaster's light grey)
 
 # The 4 semantic colors

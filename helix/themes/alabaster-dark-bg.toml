@@ -11,7 +11,7 @@
 # highlighting to use backgrounds. Syntax rules mirror wolf-alabaster-light-bg
 # (Helix lacks multiple inheritance, so we duplicate them here).
 
-inherits = "wolf-alabaster-dark"
+inherits = "alabaster-dark"
 
 # SYNTAX HIGHLIGHTING - DARK BG VARIANT
 # Override to use BACKGROUND colors instead of text colors

@@ -11,7 +11,7 @@
 # highlighting to use backgrounds instead of foreground colors. The dark-bg
 # variant duplicates these syntax rules (Helix lacks multiple inheritance).
 
-inherits = "wolf-alabaster-light"
+inherits = "alabaster-light"
 
 # SYNTAX HIGHLIGHTING - BG VARIANT
 # Override to use BACKGROUND colors instead of text colors

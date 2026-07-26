@@ -1,4 +1,4 @@
-theme = "nord"
+theme = "alabaster-light-bg"
 
 [editor]
 line-number = "relative"

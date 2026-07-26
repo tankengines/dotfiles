@@ -1,19 +1,19 @@
-# wolf-alabaster-light-mono.toml
+# wolf-alabaster-dark-mono.toml
 #
 # Author: Wolf <wolf@zv.cx>
 # Project: https://github.com/wolf/alabaster-for-helix
 #
-# The "Mono" (monochromatic) variant of Alabaster for Helix - light background.
+# The "Mono" (monochromatic) variant of Alabaster for Helix - dark background.
 # Mostly grayscale with subtle backgrounds for strings/constants. Only errors
-# and search results use color. Based on tonsky's "Alabaster Mono" variant.
+# and search results use color. Based on tonsky's "Alabaster Dark Mono" variant.
 #
-# STRUCTURE: Inherits UI rules from wolf-alabaster-light, overrides syntax
-# highlighting for monochromatic style. The dark-mono variant duplicates
-# these syntax rules (Helix lacks multiple inheritance).
+# STRUCTURE: Inherits UI rules from wolf-alabaster-dark, overrides syntax
+# highlighting for monochromatic style. Syntax rules mirror wolf-alabaster-light-mono
+# (Helix lacks multiple inheritance, so we duplicate them here).
 
-inherits = "wolf-alabaster-light"
+inherits = "alabaster-dark"
 
-# SYNTAX HIGHLIGHTING - MONO VARIANT
+# SYNTAX HIGHLIGHTING - DARK MONO VARIANT
 # Almost entirely grayscale with subtle background highlighting
 
 "string" = { fg = "fg", bg = "string-bg" }
@@ -38,11 +38,11 @@ inherits = "wolf-alabaster-light"
 "type" = { fg = "fg" }
 "type.builtin" = { fg = "fg" }
 
-# Punctuation even more dimmed
-"punctuation" = { fg = "punctuation-light" }
-"punctuation.bracket" = { fg = "punctuation-light" }
-"punctuation.delimiter" = { fg = "punctuation-light" }
-"operator" = { fg = "punctuation-light" }
+# Punctuation dimmed
+"punctuation" = { fg = "punctuation-dark" }
+"punctuation.bracket" = { fg = "punctuation-dark" }
+"punctuation.delimiter" = { fg = "punctuation-dark" }
+"operator" = { fg = "punctuation-dark" }
 
 # Special cases
 "tag" = { fg = "fg" }
@@ -69,15 +69,10 @@ error = { fg = "error-red", modifiers = ["bold"] }
 "ui.virtual.inlay-hint" = { fg = "inlay-hint" }
 
 [palette]
-# Monochromatic palette
-comment-grey = "#999999"          # Grey - comments
-punctuation-light = "#BBBBBB"     # Light grey - punctuation
-string-bg = "#EEEEEE"             # Very light grey - strings/constants background
-string-bg-dark = "#D9D9D9"        # Slightly darker grey - escape sequences
-inlay-hint = "#AAAAAA"            # Dimmed grey - virtual text (type hints)
-
-# Override parent colors with more muted tones for monochromatic aesthetic
-error-red = "#CC3333"             # Red - errors (more muted than parent)
-diff-green = "#5F8700"            # Green - additions (more muted than parent)
-diff-red = "#CC3333"              # Red - deletions
-diff-orange = "#D78700"           # Orange - changes (more muted than parent)
+# Dark monochromatic palette
+comment-grey = "#777777"          # Grey - comments
+punctuation-dark = "#555555"      # Dark grey - punctuation
+string-bg = "#2A2A2A"             # Dark grey - strings/constants background
+string-bg-dark = "#333333"        # Slightly lighter grey - escape sequences
+inlay-hint = "#555555"            # Dimmed grey - virtual text (type hints)
+# Note: error-red, diff-green, diff-red, diff-orange inherited from parent (identical values)

@@ -10,7 +10,7 @@
 # Only the [palette] section is defined here. To understand or modify the rules,
 # see wolf-alabaster-light.toml. To change dark-mode colors, edit the palette below.
 
-inherits = "wolf-alabaster-light"
+inherits = "alabaster-light"
 
 [palette]
 # Core colors (Original Alabaster Dark)

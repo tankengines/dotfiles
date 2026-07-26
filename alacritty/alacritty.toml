@@ -1,6 +1,6 @@
 [general]
 import = [
-  "~/.config/alacritty/nord.toml"
+  "~/.config/alacritty/themes/alabaster-light.toml"
 ]
 
 [window]

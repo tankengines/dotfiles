@@ -1,6 +1,6 @@
 [general]
 import = [
-  "~/.config/alacritty/themes/alabaster-light.toml"
+  "~/.config/alacritty/themes/kanagawa-wave.toml"
 ]
 
 [window]

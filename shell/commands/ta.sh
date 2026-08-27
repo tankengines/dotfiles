@@ -8,3 +8,15 @@ ta() {
   fi
 }
 
+_ta_complete() {
+  local cur="${COMP_WORDS[COMP_CWORD]}"
+  local session
+
+  COMPREPLY=()
+
+  while IFS= read -r session; do
+    [[ $session == "$cur"* ]] && COMPREPLY+=("$session")
+  done < <(tmux list-sessions -F '#S' 2> /dev/null)
+}
+
+complete -F _ta_complete ta

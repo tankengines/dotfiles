@@ -212,6 +212,7 @@ __set_prompt() {
   p_host="${C_WHITE}[${C_BOLD}${C_MAGENTA}$(__get_host)${C_RESET}${C_WHITE}]"
   p_dir="${C_WHITE}[${C_BOLD}${C_BLUE}$(__short_pwd)${C_RESET}${C_WHITE}]"
   p_git=$(__get_git_info)${C_RESET}
+  p_pid="${C_WHITE}[${C_BOLD}$$${C_RESET}${C_WHITE}]"
 
   # genius ; prompt by @fanf https://lobste.rs/c/k5goph
   # so you can copy paste commands in triple clicks; the ":" is a no-op, so
@@ -219,7 +220,7 @@ __set_prompt() {
   # semicolon terminates the no-op)
   p_symbol="${C_WHITE}: ${p_exit}${C_CYAN};${C_RESET}"
 
-  PS1="${p_venv}${p_host}${p_dir}${p_git}\n${p_symbol} "
+  PS1="${p_pid}${p_venv}${p_host}${p_dir}${p_git}\n${p_symbol} "
 }
 
 PROMPT_COMMAND='__set_prompt "$?"'

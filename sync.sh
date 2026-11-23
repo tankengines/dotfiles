@@ -1,25 +1,32 @@
-#!/bin/sh
+#!/usr/bin/env bash
+set -e
 
-if [[ -d "~/.config" ]]; then
-  mkdir ~/.config
-fi
+DOTFILES="$HOME/dotfiles"
 
-ln -sfn ~/dotfiles/vim ~/.vim
-ln -sfn ~/dotfiles/helix ~/.config/helix
-ln -sfn ~/dotfiles/nvim ~/.config/nvim
-ln -sfn ~/dotfiles/zellij ~/.config/zellij
-ln -sfn ~/dotfiles/zellij/layouts ~/.config/layouts
-ln -sfn ~/dotfiles/alacritty ~/.config/alacritty
+mkdir -p ~/.config
 
-ln -sf ~/dotfiles/starship.toml ~/.config/starship.toml 
-ln -sf ~/dotfiles/zshrc.zsh ~/.zshrc
-ln -sf ~/dotfiles/bashrc ~/.bashrc
-ln -sf ~/dotfiles/tmux.conf ~/.tmux.conf
+link() {
+  # back up real files/folders so nothing is lost
+  if [ -e "$2" ] && [ ! -L "$2" ]; then
+    mv "$2" "$2.bak"
+  fi
+  ln -sfn "$1" "$2"
+}
 
-ln -sfn ~/dotfiles/wallpapers/ ~/.background-image
+link "$DOTFILES/vim"       ~/.vim
+link "$DOTFILES/helix"     ~/.config/helix
+link "$DOTFILES/nvim"      ~/.config/nvim
+link "$DOTFILES/zellij"    ~/.config/zellij
+link "$DOTFILES/alacritty" ~/.config/alacritty
+
+link "$DOTFILES/starship.toml" ~/.config/starship.toml
+link "$DOTFILES/zshrc.zsh"     ~/.zshrc
+link "$DOTFILES/bashrc"        ~/.bashrc
+link "$DOTFILES/tmux.conf"     ~/.tmux.conf
+
+link "$DOTFILES/wallpapers" ~/.background-image
 
 # Mac-specific
 if [[ "$OSTYPE" == "darwin"* ]]; then
-  ln -sfn ~/SynologyDrive/Obsidian ~/notes
+  link ~/SynologyDrive/Obsidian ~/notes
 fi
-

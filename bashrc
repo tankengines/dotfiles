@@ -51,6 +51,32 @@ elif [ -x /usr/bin/sudo ]; then
   alias sudo="echo Are you sure? If so, run: iamverysure"
 fi
 
+if [ -x /run/current-system/sw/bin/claude ]; then
+  sandbox() {
+    bwrap \
+      --unshare-all --share-net --die-with-parent --new-session --clearenv \
+      --ro-bind /nix /nix \
+      --ro-bind /run/current-system /run/current-system \
+      --ro-bind /bin /bin \
+      --ro-bind /usr /usr \
+      --ro-bind-try /etc/ssl /etc/ssl \
+      --ro-bind-try /etc/static /etc/static \
+      --ro-bind-try /etc/resolv.conf /etc/resolv.conf \
+      --proc /proc --dev /dev --tmpfs /tmp --tmpfs "$HOME" \
+      --bind "$PWD" "$PWD" --chdir "$PWD" \
+      --bind "$HOME/.claude" "$HOME/.claude" \
+      --bind "$HOME/.claude.json" "$HOME/.claude.json" \
+      --setenv HOME "$HOME" \
+      --setenv PATH /run/current-system/sw/bin \
+      --setenv TERM "$TERM" \
+      --setenv COLORTERM "$COLORTERM" \
+      --setenv LANG "${LANG:-C.UTF-8}" \
+      "${@:-/run/current-system/sw/bin/bash}" # drop into a bash shell if no command provided
+  }
+
+  alias plaude='sandbox /run/current-system/sw/bin/claude --model opusplan --permission-mode plan'
+  alias claude="echo Run claude in a sandbox using plaude. && false"
+fi
 
 shopt -s cdspell 
 shopt -s cmdhist histappend

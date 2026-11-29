@@ -1,30 +1,60 @@
-# inspired by https://github.com/jul-sh/lucy-vscode-theme
+# Lucy for Alacritty
+# Based on https://github.com/jul-sh/lucy-vscode-theme
 
 [colors.primary]
-background = '#0e0f15'
-foreground = '#dfdfdf'
+background = "#1a1d27"
+foreground = "#d7d7d7"
+dim_foreground = "#88898f"
+bright_foreground = "#dfdfdf"
 
 [colors.cursor]
-text = '#0e0f15'
-cursor = '#dfdfdf'
+text = "#1a1d27"
+cursor = "#d7d7d7"
+
+[colors.vi_mode_cursor]
+text = "#1a1d27"
+cursor = "#e3cf65"
+
+[colors.selection]
+text = "CellForeground"
+background = "#413b4f"
+
+[colors.search.matches]
+foreground = "#1a1d27"
+background = "#88898f"
+
+[colors.search.focused_match]
+foreground = "#1a1d27"
+background = "#e3cf65"
+
+[colors.footer_bar]
+foreground = "#88898f"
+background = "#14161e"
+
+[colors.hints.start]
+foreground = "#1a1d27"
+background = "#e3cf65"
+
+[colors.hints.end]
+foreground = "#1a1d27"
+background = "#88898f"
 
 [colors.normal]
-black   = '#14161e'
-red     = '#fb7da7'
-green   = '#76c5a4'
-yellow  = '#e3cf65'
-blue    = '#51c7da'
-magenta = '#af98e6'
-cyan    = '#51c7da'
-white   = '#c3b5d3'
+black = "#292c38"
+red = "#fb7da7"
+green = "#76c5a4"
+yellow = "#e3cf65"
+blue = "#fdad5d"
+magenta = "#af98e6"
+cyan = "#51c7da"
+white = "#d7d7d7"
 
 [colors.bright]
-black   = '#292c38'
-red     = '#fb7da7'
-green   = '#76c5a4'
-yellow  = '#fdad5d'
-blue    = '#51c7da'
-magenta = '#af98e6'
-cyan    = '#51c7da'
-white   = '#dfdfdf'
-
+black = "#5e6173"
+red = "#fb7da7"
+green = "#76c5a4"
+yellow = "#e3cf65"
+blue = "#fdad5d"
+magenta = "#af98e6"
+cyan = "#51c7da"
+white = "#dfdfdf"

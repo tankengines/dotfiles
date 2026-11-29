@@ -61,3 +61,11 @@ args = ["--stdio"]
 [[language]]
 name = "janet"
 language-servers = ["janet-lsp"]
+
+[language-server.ty]
+command = "ty"
+args = ["server"]
+
+# Point ty at the Pixi environment (ty reads CONDA_PREFIX).
+[language-server.ty.environment]
+CONDA_PREFIX = ".pixi/envs/default"

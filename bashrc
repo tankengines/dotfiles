@@ -2,6 +2,9 @@ export TERM=xterm-256color
 
 export HISTSIZE=-1
 export HISTFILESIZE=-1
+if command -v "hx" >/dev/null 2>&1; then
+  export EDITOR=hx
+fi
 
 # Thanks, Tim
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -17,6 +20,9 @@ fi
 
 # OCaml
 test -r "${HOME}/.opam/opam-init/init.sh" && . "${HOME}/.opam/opam-init/init.sh" > /dev/null 2> /dev/null || true
+
+# .NET
+test -r "${HOME}/.dotnet/tools" && export PATH="$PATH:$HOME/.dotnet/tools"
 
 # Janet
 if command -v janet >/dev/null 2>&1; then

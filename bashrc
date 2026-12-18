@@ -196,7 +196,7 @@ __get_git_info() {
     fi
   fi
 
-  printf '%s' "${C_WHITE}[${C_BOLD}${color}${branch}${git_status}${C_RESET}${C_WHITE}]"
+  printf '%s' "[${C_BOLD}${color}${branch}${git_status}${C_RESET}]"
 }
 
 __short_pwd() {
@@ -238,21 +238,25 @@ __set_prompt() {
   fi
 
   if [[ -n "${VIRTUAL_ENV:-}" ]]; then
-    p_venv="${C_WHITE}[${C_CYAN}$(basename "$VIRTUAL_ENV")${C_WHITE}]${C_RESET}"
+    p_venv="[${C_CYAN}$(basename "$VIRTUAL_ENV")${C_RESET}]${C_RESET}"
   fi
 
-  p_host="${C_WHITE}[${C_BOLD}$(__get_host)${C_RESET}${C_WHITE}]"
-  p_dir="${C_WHITE}[${C_BOLD}$(__short_pwd)${C_RESET}${C_WHITE}]"
+  # user@host:path, similar to rsync/scp formatting
+  p_user="$(whoami)"
+  p_host="$(__get_host)"
+  p_dir="\w"
+  p_join="[${C_BOLD}${p_user}@${p_host}:${p_dir}${C_RESET}]"
+
   p_git=$(__get_git_info)${C_RESET}
-  p_pid="${C_WHITE}[${C_BOLD}$$${C_RESET}${C_WHITE}]"
+  p_pid="[${C_BOLD}$$${C_RESET}]"
 
   # genius ; prompt by @fanf https://lobste.rs/c/k5goph
   # so you can copy paste commands in triple clicks; the ":" is a no-op, so
   # the exit code is not executed with your code (until a new statement,
   # semicolon terminates the no-op)
-  p_symbol="${C_WHITE}: ${p_exit};${C_RESET}"
+  p_symbol=": ${p_exit};${C_RESET}"
 
-  PS1="${p_venv}${p_pid}${p_host}${p_dir}${p_git}\n${p_symbol} "
+  PS1="${p_venv}${p_pid}${p_git}${p_join}\n${p_symbol} "
 }
 
 PROMPT_COMMAND='__set_prompt "$?"'

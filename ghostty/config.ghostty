@@ -1,0 +1,17 @@
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+shell-integration-features = no-cursor
+
+theme = "Kanagawa Wave"
+font-family = "Hack Nerd Font Mono Regular"
+font-size = 11
+
+window-padding-x = 4
+window-height = 24
+window-width = 80
+
+macos-option-as-alt = true
+
+quit-after-last-window-closed = true
+quit-after-last-window-closed-delay = 5s

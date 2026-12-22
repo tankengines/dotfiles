@@ -1,0 +1,26 @@
+theme = "alabaster-light-mono"
+
+[editor]
+line-number = "absolute"
+bufferline = "multiple"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.soft-wrap]
+enable = true
+wrap-indicator = ""
+wrap-at-text-width = true
+
+[keys.normal]
+0 = "goto_line_start"
+"$" = "goto_line_end"
+esc = ["collapse_selection", "keep_primary_selection"]
+
+[keys.normal.space]
+w = ":write"
+q = ":quit"
+z = ":toggle gutters.line-numbers.min-width 67 3"
+

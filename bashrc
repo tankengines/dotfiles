@@ -241,6 +241,10 @@ __set_prompt() {
     p_venv="[${C_CYAN}$(basename "$VIRTUAL_ENV")${C_RESET}]${C_RESET}"
   fi
 
+  if [[ -n "$IN_NIX_SHELL" ]]; then
+    p_nix_shell="[${C_MAGENTA}nix:$IN_NIX_SHELL${C_RESET}]${C_RESET}"
+  fi
+
   # user@host:path, similar to rsync/scp formatting
   p_user="$(whoami)"
   p_host="$(__get_host)"
@@ -256,7 +260,7 @@ __set_prompt() {
   # semicolon terminates the no-op)
   p_symbol=": ${p_exit};${C_RESET}"
 
-  PS1="${p_venv}${p_pid}${p_git}${p_join}\n${p_symbol} "
+  PS1="${p_venv}${p_nix_shell}${p_pid}${p_git}${p_join}\n${p_symbol} "
 }
 
 PROMPT_COMMAND='__set_prompt "$?"'

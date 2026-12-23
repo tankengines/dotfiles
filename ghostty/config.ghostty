@@ -15,3 +15,7 @@ macos-option-as-alt = true
 
 quit-after-last-window-closed = true
 quit-after-last-window-closed-delay = 5s
+
+# Clashes with tmux
+keybind = alt+arrow_left=unbind
+keybind = alt+arrow_right=unbind

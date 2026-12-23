@@ -26,6 +26,8 @@ link "$DOTFILES/tmux.conf"     ~/.tmux.conf
 
 link "$DOTFILES/wallpapers" ~/.background-image
 
+test -r "${HOME}/.config/opencode" && link "$DOTFILES/txt/AGENTS.md" ~/.config/opencode/AGENTS.md
+
 # Mac-specific
 if [[ "$OSTYPE" == "darwin"* ]]; then
   link ~/SynologyDrive/Obsidian ~/notes

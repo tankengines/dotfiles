@@ -14,6 +14,10 @@ enable = true
 wrap-indicator = ""
 wrap-at-text-width = true
 
+[editor.statusline]
+left = ["file-name"]
+right = ["register", "position", "position-percentage"]
+
 [keys.normal]
 0 = "goto_line_start"
 "$" = "goto_line_end"

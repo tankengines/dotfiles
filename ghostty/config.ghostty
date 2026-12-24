@@ -4,8 +4,9 @@ mouse-hide-while-typing = true
 shell-integration-features = no-cursor
 
 theme = "Kanagawa Wave"
-font-family = "Hack Nerd Font Mono Regular"
+font-family = "Hack Nerd Font Mono"
 font-size = 14
+font-thicken = true
 
 window-padding-x = 4
 window-height = 24

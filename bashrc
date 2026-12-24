@@ -41,6 +41,9 @@ C_BLUE='\[\e[34m\]'
 C_MAGENTA='\[\e[35m\]'
 C_CYAN='\[\e[36m\]'
 
+for file in $HOME/dotfiles/shell/commands/*.sh; do
+	source "$file"
+done
 alias ls="ls -G --color=auto"
 alias ssh="TERM=xterm-256color ssh -o ServerAliveInterval=60"
 alias t="todo.sh"
@@ -57,39 +60,25 @@ elif [ -x /usr/bin/sudo ]; then
   alias sudo="echo Are you sure? If so, run: iamverysure"
 fi
 
-if [ -x /run/current-system/sw/bin/claude ]; then
-  sandbox() {
-    bwrap \
-      --unshare-all --share-net --die-with-parent --new-session --clearenv \
-      --ro-bind /nix /nix \
-      --ro-bind /run/current-system /run/current-system \
-      --ro-bind /bin /bin \
-      --ro-bind /usr /usr \
-      --ro-bind-try /etc/ssl /etc/ssl \
-      --ro-bind-try /etc/static /etc/static \
-      --ro-bind-try /etc/resolv.conf /etc/resolv.conf \
-      --proc /proc --dev /dev --tmpfs /tmp --tmpfs "$HOME" \
-      --bind "$PWD" "$PWD" --chdir "$PWD" \
+if [ -x /run/current-system/sw/bin/claude ] && command -v bwrap >/dev/null 2>&1; then
+  plaude() {
+    sandbox \
       --bind "$HOME/.claude" "$HOME/.claude" \
       --bind "$HOME/.claude.json" "$HOME/.claude.json" \
-      --setenv HOME "$HOME" \
-      --setenv PATH /run/current-system/sw/bin \
-      --setenv TERM "$TERM" \
-      --setenv COLORTERM "$COLORTERM" \
-      --setenv LANG "${LANG:-C.UTF-8}" \
-      "${@:-/run/current-system/sw/bin/bash}" # drop into a bash shell if no command provided
+      -- /run/current-system/sw/bin/claude --permission-mode plan "$@"
   }
-
-  alias plaude='sandbox /run/current-system/sw/bin/claude --model opusplan --permission-mode plan'
   alias claude="echo Run claude in a sandbox using plaude. && false"
 fi
-
-shopt -s cdspell 
-shopt -s cmdhist histappend
-shopt -s checkwinsize no_empty_cmd_completion
-
-if [[ $BASH_VERSINFO -ge 4 ]]; then
-  shopt -s checkjobs dirspell direxpand
+if [ -x /run/current-system/sw/bin/opencode ] && command -v bwrap >/dev/null 2>&1; then
+  ocode() {
+    sandbox \
+  	--bind "$HOME/.config/opencode" "$HOME/.config/opencode" \
+  	--bind "$HOME/.local/share/opencode" "$HOME/.local/share/opencode" \
+  	--bind "$HOME/.local/state/opencode" "$HOME/.local/state/opencode" \
+  	--bind "$HOME/.cache/opencode" "$HOME/.cache/opencode" \
+  	-- /run/current-system/sw/bin/opencode "$@"
+  }
+  alias opencode="echo Run opencode in a sandbox using ocode. && false"
 fi
 
 # Dot expansion
@@ -103,9 +92,13 @@ function cd() {
     esac
 }
 
-for file in $HOME/dotfiles/shell/commands/*.sh; do
-	source "$file"
-done
+shopt -s cdspell 
+shopt -s cmdhist histappend
+shopt -s checkwinsize no_empty_cmd_completion
+if [[ $BASH_VERSINFO -ge 4 ]]; then
+  shopt -s checkjobs dirspell direxpand
+fi
+
 
 if (command -v fzf > /dev/null 2>&1); then
   eval "$(fzf --bash)"

@@ -53,7 +53,9 @@ __snippet_next() {
     READLINE_POINT=$mstart
 }
 
-bind -x '"\es": __snippet_widget'
-bind -x '"\ei": __snippet_next'
+if [[ $- == *i* ]]; then
+    bind -x '"\es": __snippet_widget'
+    bind -x '"\ei": __snippet_next'
+fi
 
 fi

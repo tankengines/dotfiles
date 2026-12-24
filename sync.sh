@@ -26,7 +26,12 @@ link "$DOTFILES/tmux.conf"     ~/.tmux.conf
 
 link "$DOTFILES/wallpapers" ~/.background-image
 
-test -r "${HOME}/.config/opencode" && link "$DOTFILES/txt/AGENTS.md" ~/.config/opencode/AGENTS.md
+test -r "${HOME}/.config/opencode" && {
+  link "$DOTFILES/txt/AGENTS.md" ~/.config/opencode/AGENTS.md
+  link "$DOTFILES/opencode.jsonc" ~/.config/opencode/opencode.jsonc
+  mkdir -p ~/.config/opencode/agents
+  link "$DOTFILES/txt/ask.md" ~/.config/opencode/agents/ask.md
+}
 
 # Mac-specific
 if [[ "$OSTYPE" == "darwin"* ]]; then

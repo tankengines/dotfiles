@@ -31,6 +31,8 @@ if command -v janet >/dev/null 2>&1; then
   export PATH=$PATH:$HOME/.local/share/janet/bin
 fi
 
+test -r "${HOME}/bin" && export PATH="$PATH:$HOME/bin"
+
 C_RESET='\[\e[0m\]'
 C_BOLD='\[\e[1m\]'
 C_WHITE='\[\e[37m\]'

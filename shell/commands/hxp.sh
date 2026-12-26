@@ -6,9 +6,6 @@
 # Width:   HXP_WIDTH=100 hxp file.md        (default 90)
 #
 # Needs tmux. Uses a private tmux server, so your own tmux setup is not touched.
-# If ~/.config/helix/prose.toml exists, it is used instead of config.toml.
-
-# The ( ) body runs in a subshell, so nothing here leaks into your shell.
 hxp() (
     command -v tmux >/dev/null || { echo "hxp: please install tmux" >&2; exit 1; }
     if command -v hx >/dev/null; then editor=hx
@@ -23,6 +20,14 @@ hxp() (
     case ${COLORTERM-} in
         truecolor|24bit) colour=(set -as terminal-features ',*:RGB' \;) ;;
     esac
+
+    # If inside tmux, name the outer window "hxp" and restore it on exit.
+    # rename-window turns off automatic-rename; unsetting it turns it back on.
+    if [ -n "${TMUX-}" ] && [ -n "${TMUX_PANE-}" ]; then
+        outer_tmux=$TMUX outer_pane=$TMUX_PANE
+        tmux rename-window -t "$outer_pane" hxp 2>/dev/null
+        trap 'TMUX=$outer_tmux tmux set -wu -t "$outer_pane" automatic-rename 2>/dev/null' EXIT
+    fi
 
     unset TMUX    # allow running inside another tmux
     export HXP_WIDTH="${HXP_WIDTH:-90}"
@@ -45,7 +50,7 @@ hxp() (
     '
     layout='sh -c "$HXP_LAYOUT"'
 
-    exec tmux -L "$HXP_SOCK" -f /dev/null start-server \; \
+    tmux -L "$HXP_SOCK" -f /dev/null start-server \; \
         set -g status off \; set -g prefix None \; set -sg escape-time 0 \; \
         set -g focus-events on \; set -s set-clipboard on \; \
         set -g default-terminal tmux-256color \; "${colour[@]}" \

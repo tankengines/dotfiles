@@ -13,8 +13,14 @@ if command -v bwrap >/dev/null 2>&1; then
 			shift
 		fi
 
+    # Check to enable SIGWINCH for resizing
+    local session=(--new-session)
+    if [[ "$(cat /proc/sys/dev/tty/legacy_tiocsti 2>/dev/null)" == 0 ]]; then
+    	session=()
+    fi
+
 		bwrap \
-			--unshare-all --share-net --die-with-parent --new-session --clearenv \
+			--unshare-all --share-net --die-with-parent "${session[@]}" --clearenv \
 			--ro-bind /nix /nix \
 			--ro-bind /run/current-system /run/current-system \
 			--ro-bind /bin /bin \

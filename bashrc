@@ -73,12 +73,25 @@ if [ -x /run/current-system/sw/bin/claude ] && command -v bwrap >/dev/null 2>&1;
 fi
 if [ -x /run/current-system/sw/bin/opencode ] && command -v bwrap >/dev/null 2>&1; then
   ocode() {
+    local cfg="$HOME/.config/opencode" ro=() mode=() link target
+    # Config files are symlinks into ~/dotfiles; expose their targets read-only.
+    while IFS= read -r -d '' link; do
+      target=$(readlink -f -- "$link")
+      [[ -e $target ]] && ro+=(--ro-bind "$target" "$target")
+    done < <(find "$cfg" -type l -print0)
+    # TUI gets a private server inside this sandbox; the shared background
+    # service would only see the project of whichever sandbox started it.
+    [[ $# -eq 0 || $1 == -* || -d $1 ]] && mode=(--standalone)
+
     sandbox \
-  	--bind "$HOME/.config/opencode" "$HOME/.config/opencode" \
+  	--bind "$cfg" "$cfg" \
   	--bind "$HOME/.local/share/opencode" "$HOME/.local/share/opencode" \
   	--bind "$HOME/.local/state/opencode" "$HOME/.local/state/opencode" \
   	--bind "$HOME/.cache/opencode" "$HOME/.cache/opencode" \
-  	-- /run/current-system/sw/bin/opencode "$@"
+  	--bind "$HOME/.claude" "$HOME/.claude" \
+  	--bind "$HOME/.claude.json" "$HOME/.claude.json" \
+  	"${ro[@]}" \
+  	-- /run/current-system/sw/bin/opencode "${mode[@]}" "$@"
   }
   alias opencode="echo Run opencode in a sandbox using ocode. && false"
 fi
